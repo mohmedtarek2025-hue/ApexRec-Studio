@@ -1,0 +1,58 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Viewfinder Brackets -->
+    <path
+        android:strokeColor="#D2D7E1"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,39 L30,30 L39,30" />
+    <path
+        android:strokeColor="#D2D7E1"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M69,30 L78,30 L78,39" />
+    <path
+        android:strokeColor="#D2D7E1"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,69 L30,78 L39,78" />
+    <path
+        android:strokeColor="#D2D7E1"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M69,78 L78,78 L78,69" />
+
+    <!-- Outer Cinema Aperture Arcs -->
+    <path
+        android:strokeColor="#FF2A3B"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:pathData="M35.5,41 A22.5,22.5 0 0,1 72.5,41" />
+    <path
+        android:strokeColor="#F0F2F7"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M72.5,67 A22.5,22.5 0 0,1 35.5,67" />
+
+    <!-- Soft Red Glow -->
+    <path
+        android:fillColor="#38FF2A3B"
+        android:pathData="M54,37 A17,17 0 1,1 53.99,37 Z" />
+
+    <!-- Inner REC Core -->
+    <path
+        android:fillColor="#FF2A3B"
+        android:pathData="M54,42 A12,12 0 1,1 53.99,42 Z" />
+
+    <!-- Specular Highlight -->
+    <path
+        android:fillColor="#99FFD0D4"
+        android:pathData="M50,46.5 A3,3 0 1,1 49.99,46.5 Z" />
+</vector>

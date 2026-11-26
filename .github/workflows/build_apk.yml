@@ -1,0 +1,78 @@
+name: Build APEX REC APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Signed APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Prepare Signing Keystore
+        run: |
+          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/apexrec.jks"
+          else
+            keytool -genkey -v -keystore "$RUNNER_TEMP/apexrec.jks" \
+              -storepass apexrec123 -alias apexrec -keypass apexrec123 \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Mohamed Tarek, OU=ApexRec Studio, O=Mohamed Tarek, L=Cairo, S=Giza, C=EG"
+          fi
+
+      - name: Build Release APK
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/apexrec.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'apexrec123' }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'apexrec' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'apexrec123' }}
+        run: gradle assembleRelease --stacktrace
+
+      - name: Rename Output APK
+        run: |
+          mkdir -p release_output
+          cp app/build/outputs/apk/release/app-release.apk release_output/APEX-REC-v1.0.0.apk
+          ls -lh release_output/
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: APEX-REC-v1.0.0-APK
+          path: release_output/APEX-REC-v1.0.0.apk
+          retention-days: 30
+
+      - name: Create GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: APEX REC Studio v1.0.${{ github.run_number }}
+          body: |
+            ## APEX REC Studio — Free & Open Source Pro Screen Recorder
+            **من تطوير: محمد طارق (Developed by Mohamed Tarek)**
+            - Pure Black AMOLED + Dynamic Color Support
+            - Hardware MediaCodec up to 120 FPS & 80 Mbps (Overdrive Mode)
+            - Dual Audio Mixer (Internal + Mic + Boost 200% + Noise Reduction)
+            - Customizable Edge Panel + Dynamic Top Pill + Live Brush Overlay
+            - Quick Settings Tile + Custom Triggers (Shake, Volume Combo, Wave, Auto DND)
+          files: release_output/APEX-REC-v1.0.0.apk
+          draft: false
+          prerelease: false

@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">APEX REC</string>
+    <string name="tile_label">تسجيل الشاشة</string>
+    <string name="quick_record_shortcut">تسجيل فوري</string>
+    <string name="accessibility_desc">تفعيل اختصارات أزرار الصوت لبدء وإيقاف تسجيل الشاشة في APEX REC محلياً بالكامل بدون أي تجميع للبيانات.</string>
+</resources>
